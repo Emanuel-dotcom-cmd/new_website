@@ -25,7 +25,7 @@ const products = {
     prices: [155,165,175,185,200,215,235,255,275,290],
     color:  "#1A1110",
     height: createArray(6,15,2),
-    textures:['Straight']
+    textures:['Straight','Wavy']
   },
   virgin: {
     title: "Virgin Hair",
