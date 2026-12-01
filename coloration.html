@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colored Hair | Luxury Raw Hair</title>
+    <meta name="description" content="Extensions de cheveux colorés avec choix de texture, longueur et couleur." />
+    <link rel="stylesheet" href="./style/website_style.css" />
+    <link rel="stylesheet" href="./style/boutique_style.css" />
+    <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.4.0/default/snipcart.css" />
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="./index.html">Accueil</a></li>
+        <li><a href="./index.html#collection">Boutique</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="collection" class="collection">
+        <h1 class="collection_title">Colored Hair</h1>
+        <p class="collection_title">Choisissez votre texture, votre longueur et votre couleur.</p>
+        <a href="#shopping" data-product="coloration" hidden>Choisir</a>
+      </section>
+    </main>
+
+    <script>
+      window.SnipcartSettings = {
+        publicApiKey: "ODk4YWQ1ZGYtMzM3Zi00MzZmLThhMDktMGUzYzZkMDczMzY3NjM4ODEwNjgxOTY5OTM5OTAx",
+        loadStrategy: "on-user-interaction",
+        currency: "cad",
+        modalStyle: "side",
+      };
+    </script>
+    <script src="https://cdn.snipcart.com/themes/v3.4.0/default/snipcart.js"></script>
+    <div hidden id="snipcart" data-api-key="ODk4YWQ1ZGYtMzM3Zi00MzZmLThhMDktMGUzYzZkMDczMzY3NjM4ODEwNjgxOTY5OTM5OTAx"></div>
+    <script src="./app.js"></script>
+    <script>
+      document.querySelector('#collection a[data-product="coloration"]').click();
+    </script>
+  </body>
+</html>

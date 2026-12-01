@@ -232,6 +232,7 @@ nav li a:hover
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .collection ul li
@@ -241,6 +242,7 @@ nav li a:hover
     justify-content: flex-end;
     align-items: center;
     margin: 20px;
+    width: 250px;
     font-size: 1.7rem;
     color: white;
     border-radius: 25px;
@@ -302,7 +304,14 @@ nav li a:hover
     background-size: cover;
 }
 
-.img_1, .img_2, .img_3, .img_4, .img_5
+.img_6
+{
+    background: url(../img/coloration.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.img_1, .img_2, .img_3, .img_4, .img_5,.img_6
 {
     position: relative;
     width: 100%;

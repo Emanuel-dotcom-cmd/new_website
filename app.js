@@ -23,7 +23,6 @@ const products = {
     description: ["Le cheveu le plus pur et le plus durable du marché, sans aucun traitement chimique.\n\n100% Brut & Naturel : Provient d'un seul donneur, cuticules intactes et alignées (anti-nœuds).\n- Longévité Exceptionnelle : Dure 3-7 ans et plus avec des soins adaptés.\n- Coloration Illimitée : Se décolore et se colore extrêmement bien (jusqu'au blond le plus clair).\n- Mouvement Authentique : Ondulations et souplesse naturelles qui reprennent vie après chaque lavage.\n- Densité Idéale : Pointes riches, volume naturel et texture « seconde peau ». "],
     images: ["../img/RAW_1.png","../img/RAW_2.png","../img/RAW_3.png"],
     prices: [155,165,175,185,200,215,235,255,275,290],
-    color:  "#1A1110",
     height: createArray(6,15,2),
     textures:['Straight','Wavy']
   },
@@ -33,7 +32,6 @@ const products = {
     description: ["Une alternative haut de gamme et abordable pour des textures parfaites et régulières.\n\n-Cheveux Naturels Sélectionnés : Issus de 2 à 3 donneurs, cuticules alignées.\n-Textures à la Vapeur : Travaillés sans produits chimiques pour des ondulations (Body Wave, Deep Wave) uniformes.\n- Très Bonne Durabilité : Dure 2 à 3 ans avec un bon entretien.\n- Facile à Coiffer : Plus souple et soyeux, s'adapte très facilement à tous les styles.\n- Excellent Rapport Qualité/Prix : Le compromis parfait entre budget et rendu naturel de qualité."],
     images: ["../img/VIRGIN_1.png", "../img/VIRGIN_2.png","../IMG/VIRGIN_3.png"],
     prices: [115,125,135,145,160,175,185,195,205,210],
-    color: "#1A1110",
     height: createArray(6,15,2),
     textures:['Straight','Body Wave']
   },
@@ -43,7 +41,6 @@ const products = {
     description: ["Le blond polaire éclatant, prêt à poser ou à personnaliser.\n\n-Blond Pur & Uniforme : Couleur lumineuse de la racine aux pointes, sans reflets chauds/jaunes.\n-Base de Coloration Idéale : Absorbe parfaitement les teintes pastel, intenses ou personnalisées.\n-Douceur & Brillance : Fibre souple et soyeuse qui reste facile à lisser et boucler.\n-Finition Soignée : Bandes extra-plates et coutures solides pour une pose confortable et invisible."],
     images: ["../img/BLONDE_1.png", "../img/BLONDE_2.jpeg","../img/BLONDE_3.jpeg"],
     prices: [180,210,245,285,325,350,385,415,445,475],
-    color: "#1A1110",
     height: createArray(6,15,2),
     textures:['Straight']
   },
@@ -57,7 +54,6 @@ const products = {
       "../img/LACE_2.png",
       "../img/LACE_3.jpeg"],
     prices: [230,240,270,290],
-    color: "#1A1110",
     height: createArray(7,10,2),
     textures:['Straight','Body Wave']
   },
@@ -71,9 +67,25 @@ const products = {
       "../img/CLOSURE_3.JPG",
       "../img/CLOSURE_4.JPEG"],
     prices: [160,175,190,210],
-    color: "#1A1110",
     height: createArray(7,10,2),
     textures:['Straight','Body Wave']
+  },
+  coloration: {
+    title: "Colored Hair",
+    url: "https://luxuryrawhair.netlify.app/coloration.html",
+    description: ["Extensions de cheveux colorés, disponibles en texture Straight ou Wavy."],
+    images: ["../img/RAW_1.png"],
+    prices:[165,195,230,265,305,345,380,415,445,475],
+    colorOptions: [
+      { id: "chatain2", name: "Chatain #2", value: "#B78A61", image: "../img/2.png" },
+      { id: "chatain3", name: "Chatain #3", value: "#B78A65", image: "../img/3.png" },
+      { id: "chatain4", name: "Chatain #4", value: "#B78A69", image: "../img/4.png" },
+      { id: "chatain6", name: "Chatain #6", value: "#B78A6D", image: "../img/6.jpg" },
+      { id: "chatain8", name: "Chatain #8", value: "#B78A72", image: "../img/8.png" },
+      { id: "chatain12", name: "Chatain #12", value: "#B78A76", image: "../img/12.png" }
+    ],
+    height: createArray(6,15,2),
+    textures:['Straight','Wavy']
   }
 };
 
@@ -81,6 +93,7 @@ let formState = {
   productKey: null,
   texture: null,
   height: null,
+  color: null,
   quantity: 1,
   price: 0,
 };
@@ -92,16 +105,17 @@ collectionBtns.forEach((btn) => {
   });
 });
 
-menu.addEventListener("click",() => {
-  if (menuLogo.classList == "ri-menu-line") {
-    menuLogo.classList = "ri-close-large-line";
-    nav.style.height = "360px";
-  } else if (menuLogo.classList == "ri-close-large-line") {
-    menuLogo.classList = "ri-menu-line";
-    nav.style.height = "12vh";
-  }
-  
-});
+if (menu && menuLogo && nav) {
+  menu.addEventListener("click",() => {
+    if (menuLogo.classList == "ri-menu-line") {
+      menuLogo.classList = "ri-close-large-line";
+      nav.style.height = "360px";
+    } else if (menuLogo.classList == "ri-close-large-line") {
+      menuLogo.classList = "ri-menu-line";
+      nav.style.height = "12vh";
+    }
+  });
+}
 
 const createHTMLinterface = (productKey) => {
   formState = {...formState,
@@ -109,7 +123,8 @@ const createHTMLinterface = (productKey) => {
     price: products[productKey].prices[0], 
     quantity: 1,
     texture: null,
-    height: null
+    height: null,
+    color: null
   };
     
   createShopping();
@@ -165,6 +180,7 @@ const createFormShopping = (productKey) => {
   changeFormTemplate(productKey);
   changeFormTexture(productKey);
   changeFormHeight(productKey);
+  changeFormColor(productKey);
 };
 
 const openFullImg = (pic) => {
@@ -203,7 +219,8 @@ const createFormTemplate = (productKey) => {
   textureProduct.textContent = "Choisissez la texture:";
   heightProduct.textContent = "Choisissez la longueur:";
   heightContainer.id = 'height_container';
-  colorTitle.textContent = "Choisissez la couleur qui vous plait:";
+  colorTitle.textContent = "Choisissez la couleur:";
+  colorContainer.id = "color_container";
   description.textContent = "Description du produit";
   quantitylabel.textContent = "Quantité:";
   quantitylabel.htmlFor = "quantity";
@@ -229,6 +246,7 @@ const createFormTemplate = (productKey) => {
     textureProduct,
     heightProduct,
     heightContainer,
+    ...(products[productKey].colorOptions ? [colorTitle, colorContainer] : []),
     quantitylabel,
     quantityInput,
     submitBtn,
@@ -288,13 +306,46 @@ const changeFormHeight = (productKey) => {
   });
 };
 
+const changeFormColor = (productKey) => {
+  const colors = products[productKey].colorOptions;
+  if (!colors) return;
+
+  const container = document.querySelector("#color_container");
+
+  colors.forEach(color => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "color-swatch";
+    btn.name = "color";
+    btn.style.backgroundColor = color.value;
+    btn.dataset.color = color.id;
+    btn.setAttribute("aria-label", color.name);
+    btn.setAttribute("aria-pressed", "false");
+    btn.title = color.name;
+
+    btn.addEventListener("click", () => {
+      updateFormState("color", color, productKey);
+    });
+
+    container.appendChild(btn);
+  });
+};
+
 
 const updateFormState = (type, value, productKey = formState.productKey) => {
   const form = document.querySelector("#shopping_form");
   const priceProduct = form.querySelector("h3");
+  const prices = products[productKey].prices;
 
   if (type === "texture") {
     formState.texture = value;
+
+    const heightIndex = formState.height
+      ? products[productKey].height.indexOf(Number(formState.height))
+      : 0;
+    const basePrice = prices[heightIndex === -1 ? 0 : heightIndex];
+    formState.price = basePrice + (["Wavy", "Body Wave"].includes(value) ? 5 : 0);
+    priceProduct.textContent = `Prix: ${formState.price}$`;
 
     document.querySelectorAll('input[name="texture"]').forEach(btn => {
       btn.style.backgroundColor = btn.value === value ? "var(--button_color)" : "";
@@ -306,17 +357,35 @@ const updateFormState = (type, value, productKey = formState.productKey) => {
     formState.height = value;
 
     const heights = products[productKey].height;
-    const prices = products[productKey].prices;
     const i = heights.indexOf(Number(value));
 
     if (i !== -1) {
-      formState.price = prices[i];
-      priceProduct.textContent = `Prix: ${prices[i]}$`;
+      formState.price = prices[i] + (["Wavy", "Body Wave"].includes(formState.texture) ? 5 : 0);
+      priceProduct.textContent = `Prix: ${formState.price}$`;
     }
 
     form.querySelectorAll('input[name="height"]').forEach(btn => {
       btn.style.backgroundColor = parseInt(btn.value) === parseInt(value) ? "var(--button_color)" : "";
       btn.style.color = parseInt(btn.value) === parseInt(value) ? "white" : "";
+    });
+  }
+
+  if (type === "color") {
+    formState.color = value;
+
+    const fullImg = document.querySelector("#fullImg");
+    const thumbnail = document.querySelector("#img_gallery img");
+    fullImg.src = value.image;
+    fullImg.alt = `${products[productKey].title} - ${value.name}`;
+    if (thumbnail) {
+      thumbnail.src = value.image;
+      thumbnail.alt = fullImg.alt;
+    }
+
+    form.querySelectorAll('button[name="color"]').forEach(btn => {
+      const isSelected = btn.dataset.color === value.id;
+      btn.classList.toggle("is-selected", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
     });
   }
 
@@ -332,15 +401,22 @@ const addToSnipcart = () => {
     return;
   }
 
+  if (products[formState.productKey].colorOptions && !formState.color) {
+    alert("Veuillez choisir une couleur.");
+    return;
+  }
+
   const product = products[formState.productKey];
-  const variantId = `${formState.productKey}-${formState.height}`;
+  const variantId = formState.color
+    ? `${formState.productKey}-${formState.height}-${formState.texture.toLowerCase()}-${formState.color.id}`
+    : `${formState.productKey}-${formState.height}`;
 
   Snipcart.api.cart.items.add({
     id: variantId,
     name: `${product.title}`,
     price: parseFloat(formState.price),
     quantity: formState.quantity,
-    image: product.images[0],
+    image: formState.color ? formState.color.image : product.images[0],
     description: product.description[0],
     url: product.url || 'https://luxuryrawhair.netlify.app/',
     customFields: [
@@ -351,7 +427,10 @@ const addToSnipcart = () => {
       {
         name: "Longueur",
         value: String(formState.height) + " pouces"
-      }
+      },
+      ...(formState.color
+        ? [{ name: "Couleur", value: formState.color.name }]
+        : [])
     ]
   });
 };
@@ -367,4 +446,3 @@ const highlightButtons = (type, value) => {
     }
   });
 };
-

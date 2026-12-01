@@ -89,6 +89,23 @@
   flex-wrap: wrap;
 }
 
+#color_container
+{
+  display: flex;
+  gap: 8px;
+  padding: 5px 0;
+}
+
+#shopping_form .color-swatch
+{
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
 #shopping_form label
 {
   font-family: 'Lato', sans-serif;
