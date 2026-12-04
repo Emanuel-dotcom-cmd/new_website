@@ -73,16 +73,17 @@ const products = {
   coloration: {
     title: "Colored Hair",
     url: "https://luxuryrawhair.netlify.app/coloration.html",
-    description: ["Extensions de cheveux colorés, disponibles en texture Straight ou Wavy."],
-    images: ["../img/RAW_1.png"],
+    description: ["Le cheveu le plus pur et le plus durable du marché, coloré avec soin sans compromettre la fibre.\n100 % Brut & Naturel : Provient d'un seul donneur, cuticules intactes et alignées (anti-nœuds).\n• Des teintes soignées qui gardent leur éclat et leur souplesse.\n• Se coiffe à chaud comme de vrais cheveux avec une protection thermique.\n• Ondulations et souplesse naturelles qui reprennent vie après chaque lavage."],
+    images: ["../img/_1B.png"],
     prices:[165,195,230,265,305,345,380,415,445,475],
     colorOptions: [
-      { id: "chatain2", name: "Chatain #2", value: "#B78A61", image: "../img/2.png" },
-      { id: "chatain3", name: "Chatain #3", value: "#B78A65", image: "../img/3.png" },
-      { id: "chatain4", name: "Chatain #4", value: "#B78A69", image: "../img/4.png" },
-      { id: "chatain6", name: "Chatain #6", value: "#B78A6D", image: "../img/6.jpg" },
-      { id: "chatain8", name: "Chatain #8", value: "#B78A72", image: "../img/8.png" },
-      { id: "chatain12", name: "Chatain #12", value: "#B78A76", image: "../img/12.png" }
+      { id: "chatain1B", name: "Chatain #1B", value: "#1a1412", image: "../img/_1B.png" },
+      { id: "chatain2", name: "Chatain #2", value: "#2b1b12", image: "../img/_2.png" },
+      { id: "chatain3", name: "Chatain #3", value: "#3b2314", image: "../img/_3.png" },
+      { id: "chatain4", name: "Chatain #4", value: "#4e2e1a", image: "../img/_4.png" },
+      { id: "chatain6", name: "Chatain #6", value: "#9e632b", image: "../img/_6.png" },
+      { id: "chatain8", name: "Chatain #8", value: "#b5895a", image: "../img/_8.png" },
+      { id: "chatain12", name: "Chatain #12", value: "#d4af7a", image: "../img/_12.png" }
     ],
     height: createArray(6,15,2),
     textures:['Straight','Wavy']
