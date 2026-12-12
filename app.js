@@ -22,7 +22,7 @@ const products = {
     url: "https://luxuryrawhair.netlify.app/raw-hair.html",
     description: ["Le cheveu le plus pur et le plus durable du marché, sans aucun traitement chimique.\n\n100% Brut & Naturel : Provient d'un seul donneur, cuticules intactes et alignées (anti-nœuds).\n- Longévité Exceptionnelle : Dure 3-7 ans et plus avec des soins adaptés.\n- Coloration Illimitée : Se décolore et se colore extrêmement bien (jusqu'au blond le plus clair).\n- Mouvement Authentique : Ondulations et souplesse naturelles qui reprennent vie après chaque lavage.\n- Densité Idéale : Pointes riches, volume naturel et texture « seconde peau ». "],
     images: ["../img/RAW_1.png","../img/RAW_2.png","../img/RAW_3.png"],
-    prices: [155,165,175,185,200,215,235,255,275,290],
+    prices: [180,180,190,205,220,220,235,255,275,295,310],
     height: createArray(6,15,2),
     textures:['Straight','Wavy']
   },
@@ -31,7 +31,7 @@ const products = {
     url: "https://luxuryrawhair.netlify.app/virgin.html",
     description: ["Une alternative haut de gamme et abordable pour des textures parfaites et régulières.\n\n-Cheveux Naturels Sélectionnés : Issus de 2 à 3 donneurs, cuticules alignées.\n-Textures à la Vapeur : Travaillés sans produits chimiques pour des ondulations (Body Wave, Deep Wave) uniformes.\n- Très Bonne Durabilité : Dure 2 à 3 ans avec un bon entretien.\n- Facile à Coiffer : Plus souple et soyeux, s'adapte très facilement à tous les styles.\n- Excellent Rapport Qualité/Prix : Le compromis parfait entre budget et rendu naturel de qualité."],
     images: ["../img/VIRGIN_1.png", "../img/VIRGIN_2.png","../IMG/VIRGIN_3.png"],
-    prices: [115,125,135,145,160,175,185,195,205,210],
+    prices: [145,150,155,160,170,175,180,190,195,210],
     height: createArray(6,15,2),
     textures:['Straight','Body Wave']
   },
@@ -40,7 +40,7 @@ const products = {
     url: "https://luxuryrawhair.netlify.app/blond.html",
     description: ["Le blond polaire éclatant, prêt à poser ou à personnaliser.\n\n-Blond Pur & Uniforme : Couleur lumineuse de la racine aux pointes, sans reflets chauds/jaunes.\n-Base de Coloration Idéale : Absorbe parfaitement les teintes pastel, intenses ou personnalisées.\n-Douceur & Brillance : Fibre souple et soyeuse qui reste facile à lisser et boucler.\n-Finition Soignée : Bandes extra-plates et coutures solides pour une pose confortable et invisible."],
     images: ["../img/BLONDE_1.png", "../img/BLONDE_2.jpeg","../img/BLONDE_3.jpeg"],
-    prices: [180,210,245,285,325,350,385,415,445,475],
+    prices: [195,210,245,285,325,350,385,415,445,475],
     height: createArray(6,15,2),
     textures:['Straight']
   },
@@ -66,7 +66,7 @@ const products = {
       "../img/CLOSURE_2.jpeg",
       "../img/CLOSURE_3.JPG",
       "../img/CLOSURE_4.JPEG"],
-    prices: [160,175,190,210],
+    prices: [190,195,205,220],
     height: createArray(7,10,2),
     textures:['Straight','Body Wave']
   },
@@ -75,7 +75,7 @@ const products = {
     url: "https://luxuryrawhair.netlify.app/coloration.html",
     description: ["Le cheveu le plus pur et le plus durable du marché, coloré avec soin sans compromettre la fibre.\n100 % Brut & Naturel : Provient d'un seul donneur, cuticules intactes et alignées (anti-nœuds).\n• Des teintes soignées qui gardent leur éclat et leur souplesse.\n• Se coiffe à chaud comme de vrais cheveux avec une protection thermique.\n• Ondulations et souplesse naturelles qui reprennent vie après chaque lavage."],
     images: ["../img/_1B.png"],
-    prices:[165,195,230,265,305,345,380,415,445,475],
+    prices:[195,230,265,305,345,380,415,445,475],
     colorOptions: [
       { id: "chatain1B", name: "Chatain #1B", value: "#1a1412", image: "../img/_1B.png" },
       { id: "chatain2", name: "Chatain #2", value: "#2b1b12", image: "../img/_2.png" },
@@ -83,9 +83,10 @@ const products = {
       { id: "chatain4", name: "Chatain #4", value: "#4e2e1a", image: "../img/_4.png" },
       { id: "chatain6", name: "Chatain #6", value: "#9e632b", image: "../img/_6.png" },
       { id: "chatain8", name: "Chatain #8", value: "#b5895a", image: "../img/_8.png" },
+      { id: "blond", name: "Blond #4/24", value: "#B09782", image: "../img/_4_24.png" },
       { id: "chatain12", name: "Chatain #12", value: "#d4af7a", image: "../img/_12.png" }
     ],
-    height: createArray(6,15,2),
+    height: createArray(7,15,2),
     textures:['Straight','Wavy']
   }
 };
@@ -97,6 +98,11 @@ let formState = {
   color: null,
   quantity: 1,
   price: 0,
+};
+
+const getAdjustedPrice = (productKey, basePrice, texture) => {
+  if (!["Wavy", "Body Wave"].includes(texture)) return basePrice;
+  return productKey === "virgin" ? basePrice - 5 : basePrice + 10;
 };
 
 collectionBtns.forEach((btn) => {
@@ -345,7 +351,7 @@ const updateFormState = (type, value, productKey = formState.productKey) => {
       ? products[productKey].height.indexOf(Number(formState.height))
       : 0;
     const basePrice = prices[heightIndex === -1 ? 0 : heightIndex];
-    formState.price = basePrice + (["Wavy", "Body Wave"].includes(value) ? 5 : 0);
+    formState.price = getAdjustedPrice(productKey, basePrice, value);
     priceProduct.textContent = `Prix: ${formState.price}$`;
 
     document.querySelectorAll('input[name="texture"]').forEach(btn => {
@@ -361,7 +367,7 @@ const updateFormState = (type, value, productKey = formState.productKey) => {
     const i = heights.indexOf(Number(value));
 
     if (i !== -1) {
-      formState.price = prices[i] + (["Wavy", "Body Wave"].includes(formState.texture) ? 5 : 0);
+      formState.price = getAdjustedPrice(productKey, prices[i], formState.texture);
       priceProduct.textContent = `Prix: ${formState.price}$`;
     }
 
