@@ -22,7 +22,7 @@ const products = {
     url: "https://luxuryrawhair.netlify.app/raw-hair.html",
     description: ["Le cheveu le plus pur et le plus durable du marché, sans aucun traitement chimique.\n\n100% Brut & Naturel : Provient d'un seul donneur, cuticules intactes et alignées (anti-nœuds).\n- Longévité Exceptionnelle : Dure 3-7 ans et plus avec des soins adaptés.\n- Coloration Illimitée : Se décolore et se colore extrêmement bien (jusqu'au blond le plus clair).\n- Mouvement Authentique : Ondulations et souplesse naturelles qui reprennent vie après chaque lavage.\n- Densité Idéale : Pointes riches, volume naturel et texture « seconde peau ». "],
     images: ["../img/RAW_1.png","../img/RAW_2.png","../img/RAW_3.png"],
-    prices: [180,180,190,205,220,220,235,255,275,295,310],
+    prices: [180,180,190,205,220,235,255,275,295,310],
     height: createArray(6,15,2),
     textures:['Straight','Wavy']
   },
